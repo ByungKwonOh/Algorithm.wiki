@@ -1,1 +1,1 @@
-[알고리즘 스터디](https://github.com/ByungKwonOh/Algorithm/wiki/Algorithm)
+[알고리즘 스터디](https://github.com/ByungKwonOh/Algorithm/wiki/share)
