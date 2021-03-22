@@ -62,4 +62,32 @@ int main(){
     }
     printf("%d\n", result);
 }
+
+/* 틀린코드 */
+int main(){
+    int n; int t; int p;
+    cin >> n;
+
+    int* arrDay = new int[n];
+    int* arrPrice = new int[n];
+    for(int i=0; i<n; i++){
+        cin >> t;
+        arrDay[i]=t;
+        cin >> p;
+        arrPrice[i]=p;
+    }
+    
+    int max=0;
+    for(int idx=0; idx<n; idx++){
+        int price=0;
+        while(true){
+            if(arrDay[idx]>n-idx) break;
+            price+=arrPrice[idx];
+            idx+=arrDay[idx];
+        }
+        if(max<price) max=price;
+    }
+    cout<<max<<endl;
+    return 0;
+}
 ```
