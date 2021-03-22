@@ -1,1 +1,1 @@
-Welcome to the Algorithm wiki!
+https://github.com/ByungKwonOh/Algorithm/wiki/Algorithm
