@@ -112,8 +112,7 @@ public class Main {
         dp[3] = 1;
         dp[5] = 1;
 
-        int result = getMinCnt(n);
-        System.out.println(dp[n] >= 5000 ? -1 : result);
+        System.out.println(getMinCnt(n) >= 5000 ? -1 : dp[n]);
     }
 }
 
