@@ -2,4 +2,4 @@
 
 [1달차](Algorithm)
 
-[2달차](Algorithm)
+[2달차](Algorithm2)
