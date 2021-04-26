@@ -129,3 +129,48 @@ class Solution {
     }
 }
 ```
+
+# 개인문제(순위)
+
+```java 
+import java.util.*;
+
+class Solution {
+    private static int max = 1000000;
+        
+    public int solution(int n, int[][] results) {
+        int[][] games = new int[n+1][n+1];
+        for(int i = 1; i <= n; i++) {
+            Arrays.fill(games[i], max);
+        }
+        
+        for(int[] result : results) {
+            games[result[0]][result[1]] = 1;
+        }
+        
+        for(int k = 1; k <= n; k++) {
+            for(int i = 1; i <= n; i++) {          
+                for(int j = 1; j <= n; j++) {
+                    if(games[i][j] > games[i][k] + games[k][j]) {
+                        games[i][j] = games[i][k] + games[k][j];
+                    }
+                }
+            }
+        }
+        
+        int num = 0;
+        for(int i = 1; i <= n; i++){
+            boolean isNull = true;
+            for(int j = 1; j <= n; j++) {
+                if(i == j) continue;
+                if(games[i][j] == max && games[j][i] == max) {
+                    isNull = false;
+                    break;
+                }
+            }
+            if(isNull) num++;
+        }
+        return num;
+    }
+}
+```
