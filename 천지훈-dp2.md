@@ -2,38 +2,46 @@
 # 공통문제: "N으로 표현"
 
 ```
+#include <string>
 #include <vector>
+#include <set>
 #include <algorithm>
+#include <cmath>
 using namespace std;
- 
-int answer = 9;
- 
-void dfs(int N, int number, int count, int currentNumber) {
-    //일정횟수 이상갔다면 리턴
-    if (count >= 9)        return;
-    //현재수가 number와 같다면 작은횟수를 answer에 저장후 리턴
-    if (currentNumber == number) {
-        answer = min(answer, count);
-        return;
-    }
-    int tempNumber = 0;
-    //최대 N의 사용횟수는 9번까지이므로 이때까지 반복
-    for (int i = 0; i + count< 9 ; i++) {
-        //N부터 NN,NNN,NNNN .....
-        tempNumber = tempNumber * 10 + N;
-        //더하기 빼기 곱하기 나누기 dfs 사용
-        dfs(N, number, count + 1 + i, currentNumber + tempNumber);
-        dfs(N, number, count + 1 + i, currentNumber - tempNumber);
-        dfs(N, number, count + 1 + i, currentNumber * tempNumber);
-        dfs(N, number, count + 1 + i, currentNumber / tempNumber);
-    }
-}
- 
+
 int solution(int N, int number) {
-    dfs(N, number, 0, 0);
-    //answer가 9라는 뜻은 number와 맞는 경우가 없었던 것이므로 -1 리턴
-    if (answer == 9) return -1;
-    return answer;
+    int answer = 0; 
+    
+    //"N"*(i+1)로 초기화
+    vector<set<int>> arr(8);
+    for(int i = 0; i < 8; i++){
+        int n = 0;
+        int digit = i+1;
+        while(digit > 0){
+            digit--;
+            n += N*pow(10, digit);
+        }
+        arr[i].insert(n);
+    }
+    //[DP] 사칙연산으로 가능한 숫자 모두 확인
+    for(int i = 1; i < 8; i++){
+        for(int j = 0; j<i; j++){
+            for(auto &x : arr[j]){
+                for(auto &y : arr[i-j-1]){
+                    arr[i].insert(x+y);
+                    arr[i].insert(x*y);
+                    arr[i].insert(x-y);
+                    if(y!=0) arr[i].insert(x/y);
+                }
+            }
+        }
+        //number가 있는지 확인
+        if(arr[i].find(number) != arr[i].end()){
+            return i+1;
+        }
+    }
+    //1부터 8까지 중에 return 없을시 -1 return
+    return -1;
 }
 ```
 
