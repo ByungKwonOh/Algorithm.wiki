@@ -37,7 +37,7 @@ int solution(int N, int number) {
 }
 ```
 
-# 개인문제: "지그재그서기"
+# 개인문제: "지그재그서기" https://www.acmicpc.net/problem/1146
 
 ```
 #include<bits/stdc++.h>
