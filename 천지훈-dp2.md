@@ -43,7 +43,6 @@ int solution(int N, int number) {
 #include<bits/stdc++.h>
 using namespace std;
 
-const int MOD = 1'000'000;
 int n, dp[100][100];
 
 int count(int left, int right){
@@ -54,13 +53,11 @@ int count(int left, int right){
 	ret = 0;
 	if(right == 0) return ret;
 	for(int i=0; i<right; i++)
-		ret += count(right-1-i, left+i) % MOD;
-	return ret % MOD;
+		ret += count(right-1-i, left+i) % 1000000;
+	return ret % 1000000;
 }
 
 int main(){
-	ios_base::sync_with_stdio(0);
-	cin.tie(0);
 	cin >> n;
 	if(n==1){
 		cout << 1;
@@ -69,9 +66,9 @@ int main(){
 	memset(dp, -1, sizeof(dp));
 	int ans = 0;
 	for(int i=0; i<n; ++i){
-		ans += count(i, n-i-1) % MOD;
-		ans += count(n-i-1, i) % MOD;
+		ans += count(i, n-i-1) % 1000000;
+		ans += count(n-i-1, i) % 1000000;
 	}
-	cout << ans % MOD;
+	cout << ans % 1000000;
 }
 ```
